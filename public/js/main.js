@@ -8,57 +8,14 @@ const CLINIC_PHONE_DISPLAY = "+91 00000 00000";
 // Apply the phone number everywhere it appears on the page
 document.querySelectorAll('.js-phone').forEach(el => el.textContent = CLINIC_PHONE_DISPLAY);
 document.querySelectorAll('a[href^="tel:"]').forEach(a => a.href = 'tel:+' + CLINIC_WHATSAPP);
-document.getElementById('waFloat').href = 'https://wa.me/' + CLINIC_WHATSAPP + '?text=' + encodeURIComponent("Hello Dr. Priyanka, I'd like to book an appointment.");
+const WA_LINK = 'https://wa.me/' + CLINIC_WHATSAPP + '?text=' + encodeURIComponent("Hello Dr. Priyanka, I have a dental query.");
+document.querySelectorAll('#waFloat, .js-wa').forEach(a => { a.href = WA_LINK; a.target = '_blank'; a.rel = 'noopener'; });
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 // Mobile menu
 const burger = document.getElementById('burger'), menu = document.getElementById('menu');
 burger.onclick = () => menu.classList.toggle('open');
 menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
-
-// Date picker: no past dates
-const dateInput = document.getElementById('date');
-dateInput.min = new Date().toISOString().split('T')[0];
-
-// Appointment form: saves the request on the Node.js server,
-// then offers a WhatsApp link with the same details
-const form = document.getElementById('apptForm');
-const formMsg = document.getElementById('formMsg');
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  const data = {
-    name: document.getElementById('name').value.trim(),
-    phone: document.getElementById('phone').value.trim(),
-    service: document.getElementById('service').value,
-    date: dateInput.value
-  };
-  const wa = 'https://wa.me/' + CLINIC_WHATSAPP + '?text=' + encodeURIComponent(
-    `Hello Dr. Priyanka, I'd like to book an appointment.\n\nName: ${data.name}\nPhone: ${data.phone}\nService: ${data.service}\nPreferred date: ${data.date}`);
-  const btn = form.querySelector('button[type="submit"]');
-  btn.disabled = true; btn.textContent = 'Sending...';
-  try {
-    const res = await fetch('/api/appointments', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-    const out = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(out.error || 'Something went wrong');
-    formMsg.className = 'form-msg ok';
-    formMsg.innerHTML = `Thank you, ${data.name.replace(/[<>&"]/g, '')}! Your request has been received. We will call you shortly to confirm. ` +
-      `<a href="${wa}" target="_blank" rel="noopener">Confirm faster on WhatsApp</a>`;
-    form.reset();
-  } catch (err) {
-    formMsg.className = 'form-msg err';
-    formMsg.textContent = err.message + '. ';
-    const link = document.createElement('a');
-    link.href = wa; link.target = '_blank'; link.rel = 'noopener';
-    link.textContent = 'Send your booking on WhatsApp instead';
-    formMsg.appendChild(link);
-  } finally {
-    btn.disabled = false; btn.textContent = 'Make Appointment';
-  }
-});
 
 // Scroll reveal, counters, progress bars
 const io = new IntersectionObserver(entries => {
