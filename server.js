@@ -9,7 +9,11 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 // Set ADMIN_KEY to view bookings at /admin/appointments?key=YOUR_KEY
 const ADMIN_KEY = process.env.ADMIN_KEY || '';
-const DATA_FILE = path.join(__dirname, 'data', 'appointments.json');
+// On Vercel the project folder is read-only, so only /tmp can be written.
+// /tmp is temporary there: connect a database for permanent storage.
+const DATA_FILE = process.env.VERCEL
+  ? path.join('/tmp', 'appointments.json')
+  : path.join(__dirname, 'data', 'appointments.json');
 
 const SERVICES = [
   'Dental Check-up & Cleaning', 'Root Canal Treatment', 'Dental Implants',
@@ -90,4 +94,10 @@ app.get('/admin/appointments', async (req, res) => {
 // Unknown pages go back to the home page
 app.use((req, res) => res.status(404).sendFile(path.join(__dirname, 'public', 'index.html')));
 
-app.listen(PORT, () => console.log(`Priyanka's Dental website running at http://localhost:${PORT}`));
+// Run as a normal server locally (npm start); on Vercel the app is exported
+// and run as a serverless function (see api/index.js and vercel.json)
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`Priyanka's Dental website running at http://localhost:${PORT}`));
+}
+
+module.exports = app;

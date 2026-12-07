@@ -32,6 +32,8 @@ form.addEventListener('submit', async e => {
     service: document.getElementById('service').value,
     date: dateInput.value
   };
+  const wa = 'https://wa.me/' + CLINIC_WHATSAPP + '?text=' + encodeURIComponent(
+    `Hello Dr. Priyanka, I'd like to book an appointment.\n\nName: ${data.name}\nPhone: ${data.phone}\nService: ${data.service}\nPreferred date: ${data.date}`);
   const btn = form.querySelector('button[type="submit"]');
   btn.disabled = true; btn.textContent = 'Sending...';
   try {
@@ -40,17 +42,19 @@ form.addEventListener('submit', async e => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
-    const out = await res.json();
+    const out = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(out.error || 'Something went wrong');
-    const wa = 'https://wa.me/' + CLINIC_WHATSAPP + '?text=' + encodeURIComponent(
-      `Hello Dr. Priyanka, I'd like to book an appointment.\n\nName: ${data.name}\nPhone: ${data.phone}\nService: ${data.service}\nPreferred date: ${data.date}`);
     formMsg.className = 'form-msg ok';
     formMsg.innerHTML = `Thank you, ${data.name.replace(/[<>&"]/g, '')}! Your request has been received. We will call you shortly to confirm. ` +
       `<a href="${wa}" target="_blank" rel="noopener">Confirm faster on WhatsApp</a>`;
     form.reset();
   } catch (err) {
     formMsg.className = 'form-msg err';
-    formMsg.textContent = err.message + '. Please try again or call us.';
+    formMsg.textContent = err.message + '. ';
+    const link = document.createElement('a');
+    link.href = wa; link.target = '_blank'; link.rel = 'noopener';
+    link.textContent = 'Send your booking on WhatsApp instead';
+    formMsg.appendChild(link);
   } finally {
     btn.disabled = false; btn.textContent = 'Make Appointment';
   }
