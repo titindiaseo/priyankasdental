@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dentaleze Dental Clinic logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3c991"/><stop offset=".55" stop-color="#b8934a"/><stop offset="1" stop-color="#8a6a30"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 7C12 7 8 13.5 8 21.5c0 8 4 12.5 6 20.5 2 8 3 15.5 8 15.5s4.5-12 10-12 5 12 10 12 6-7.5 8-15.5 6-12.5 6-20.5C56 13.5 52 7 44 7c-5 0-8 3.2-12 3.2S25 7 20 7Z" fill="none" stroke="url(#g)" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M3 47c16-8 37-13 59-14" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+</svg>

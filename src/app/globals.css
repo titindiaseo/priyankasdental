@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  ::selection { @apply bg-aqua-200 text-ink; }
+  :focus-visible { @apply outline-none ring-2 ring-gold-400 ring-offset-2; }
+  details > summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .section { @apply py-20 md:py-28; }
+
+  .nav-link { @apply relative rounded-full px-4 py-2 text-[0.95rem] font-medium text-ink-soft transition-colors hover:text-aqua-700; }
+  .nav-link-active { @apply text-aqua-700; }
+  .nav-link-active::after { content: ""; @apply absolute bottom-0.5 left-1/2 h-0.5 w-6 -translate-x-1/2 rounded-full bg-gold-400; }
+
+  .btn-primary { @apply inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-aqua-500 to-aqua-600 px-6 py-3 text-sm font-semibold text-white shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:from-aqua-600 hover:to-aqua-700; }
+  .btn-gold { @apply inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 px-7 py-3.5 font-semibold text-aqua-900 shadow-lg shadow-gold-500/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-gold-500/50; }
+  .btn-glass { @apply inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 font-semibold text-white backdrop-blur transition hover:bg-white/20; }
+  .btn-outline { @apply inline-flex items-center gap-2 rounded-full border border-aqua-300 bg-white/70 px-6 py-3 text-sm font-semibold text-aqua-700 backdrop-blur transition hover:border-aqua-500 hover:bg-white; }
+
+  .glass-card { @apply rounded-3xl border border-white/70 bg-white/70 shadow-soft backdrop-blur-xl; }
+  .card { @apply rounded-3xl border border-aqua-100/80 bg-white p-7 shadow-soft transition-all duration-300; }
+  .card-hover { @apply hover:-translate-y-1 hover:border-gold-300 hover:shadow-glow; }
+
+  .faq-item { @apply rounded-2xl border border-aqua-100 bg-white/90 shadow-sm transition-all duration-300 open:border-gold-300 open:shadow-soft; }
+
+  .footer-title { @apply mb-4 font-serif text-xl font-semibold text-white; }
+  .footer-link { @apply text-aqua-100/80 transition hover:text-gold-300; }
+
+  .field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .field { @apply w-full rounded-xl border border-aqua-200 bg-white/90 px-4 py-3 text-ink placeholder:text-ink-muted/70 transition focus:border-aqua-500 focus:outline-none focus:ring-4 focus:ring-aqua-100; }
+  .field-error { @apply mt-1 text-sm text-rose-600; }
+
+  .icon-badge { @apply grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-aqua-50 to-aqua-100 text-aqua-600 ring-1 ring-aqua-100; }
+
+  .prose-answer { @apply rounded-3xl border-l-4 border-gold-400 bg-gradient-to-r from-ivory-100 to-white p-6 text-lg leading-relaxed text-ink md:p-8; }
+}
+
+/* Reveal-on-scroll (only hides content once JS is confirmed) */
+.js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+.bg-dots { background-image: radial-gradient(rgba(50,163,155,.18) 1px, transparent 1px); background-size: 22px 22px; }
