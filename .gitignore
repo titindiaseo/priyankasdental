@@ -1,6 +1,12 @@
+<<<<<<< HEAD
 node_modules
 .next
 .env*.local
 .env
 .data
 *.tsbuildinfo
+=======
+node_modules/
+.env
+.claude/
+>>>>>>> 6eafdf33d5fbbe6691f6c6732299afa37c8da871
